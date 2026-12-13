@@ -1,0 +1,15 @@
+# Not published. Create the Render Static Site only after approval.
+# Do not attach a database. Do not set secret environment variables.
+services:
+  - type: web
+    name: mychapters-legal
+    runtime: static
+    buildCommand: "echo My Chapters legal site has no build"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
