@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>Hesap silme — My Chapters</title>
   <link rel="icon" href="../assets/logo_master.png">
   <link rel="stylesheet" href="../assets/site.css">
@@ -24,28 +25,61 @@
   </header>
   <main class="wrap">
     <article>
-      <h1>Hesap silme</h1>
-      <p>Hesap ve ona bağlı arşiv iki yoldan silinebilir. Silme geri alınamaz. Kimlik doğrulandıktan sonra hesap, kitap ve film arşivi, anılar ve fotoğraflar, ajanda ve görevler, sağlık günlüğü, alışkanlıklar, sticker ve kişiselleştirme kayıtları ile bulut yedeği silinir.</p>
+      <h1>Hesabını sil</h1>
+      <p>Hesabına erişim bağlantısı iste. Bağlantıyı açtıktan sonra silme işlemi kendiliğinden başlamaz; son onayı bu sayfada sen verirsin.</p>
 
-      <h2>A. Uygulamanın içinden</h2>
-      <p>Giriş yaptıktan sonra ekranın üstündeki Hesabım bölümünü aç. Hesabımı sil seçeneğini kullan. Onay kutusunu işaretle, istenen onay cümlesini yaz ve şifreni yeniden gir. Şifre, silme sunucusuna gönderilmez; yalnızca senin oturumunu yeniden doğrular.</p>
+      <section aria-labelledby="deletion-request-heading">
+        <h2 id="deletion-request-heading">1. E-posta ile hesabını doğrula</h2>
+        <p>Hesapta kayıtlı olduğunu düşündüğün e-posta adresini gir. Güvenli bağlantı yalnızca mevcut hesaplar için gönderilir; bu sayfa girilen adresin kayıtlı olup olmadığını açıklamaz ve yeni hesap oluşturmaz.</p>
+        <p id="deletionUnavailable" class="notice" role="status">Güvenli doğrulama için JavaScript ve Supabase bağlantısı gerekir. Şu anda çalışmıyorsa <a href="mailto:stilkit.app@gmail.com">stilkit.app@gmail.com</a> adresinden destek al.</p>
+        <div id="deletionRequestForm" role="group" aria-labelledby="deletion-request-heading">
+          <label for="deletionEmail">E-posta adresi</label>
+          <input id="deletionEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
+          <div class="actions">
+            <button id="deletionRequestButton" type="button" disabled>Doğrulama bağlantısı iste</button>
+          </div>
+        </div>
+        <p id="deletionRequestStatus" class="notice" role="status" aria-live="polite" hidden></p>
+        <p class="muted">Gelen kutunu ve spam/gereksiz klasörünü kontrol et. Bağlantı süresi dolarsa yeni bir bağlantı isteyebilirsin.</p>
+      </section>
 
-      <h2>B. Uygulama dışında e-posta ile</h2>
-      <p>Uygulamayı açamıyorsan <a href="mailto:stilkit.app@gmail.com">stilkit.app@gmail.com</a> adresine hesap silme talebi gönder. İletide hesabın kayıtlı e-posta adresi yeterlidir. Parola, sağlık bilgisi veya başka hassas veri yazma.</p>
-      <p>Talep, hesabın sana ait olduğu doğrulandıktan sonra işlenir. Doğrulama bitmeden veriler silinmiş sayılmaz.</p>
-      <div class="actions">
-        <a href="mailto:stilkit.app@gmail.com?subject=My%20Chapters%20hesap%20silme%20talebi&amp;body=Kay%C4%B1tl%C4%B1%20e-posta%20adresim%3A%0A%0AHesab%C4%B1m%C4%B1n%20ve%20ba%C4%9Fl%C4%B1%20verilerin%20silinmesini%20istiyorum.%0A%0AParola%20veya%20sa%C4%9Fl%C4%B1k%20bilgisi%20yazmay%C4%B1n.">Silme e-postası hazırla</a>
-      </div>
+      <section id="deletionVerifiedPanel" aria-labelledby="deletion-confirm-heading" hidden>
+        <h2 id="deletion-confirm-heading">2. Kalıcı silmeyi onayla</h2>
+        <p>Doğrulanan hesap: <strong id="deletionVerifiedEmail"></strong></p>
+        <div class="notice deletion-warning">
+          <strong>Bu işlem geri alınamaz.</strong>
+          <p>Onaydan sonra Supabase Auth hesabı ve bu hesaba bağlı uygulama kayıtları, fotoğraflar ve Storage dosyaları, kitap/film, anı, ajanda, alışkanlık, sticker ve diğer arşiv verileri silme akışına gönderilir. Önceki sürümlerde kalmış hesapla ilişkili sağlık kayıtları da sunucu tarafındaki mevcut hesap silme kapsamına dahildir. İşlem tamamlanmadan başarı mesajı gösterilmez.</p>
+          <p>Daha önce dışa aktarılan dosyalar ve telefon/tabletlerdeki yerel ya da çevrimdışı kopyalar bu web sayfasından uzaktan silinemez. Uygulama içinden başlatılan silme yalnızca işlemi başlatan cihazın uygulama depolarını temizler; bu web akışı yalnızca bu sitenin tarayıcı oturumunu temizler. Hesap silme güvenlik kaydı, eski oturumların yeni veri yazmasını engellemek için tutulabilir.</p>
+        </div>
+        <div id="deletionConfirmForm" role="group" aria-labelledby="deletion-confirm-heading">
+          <label class="check-row" for="deletionConfirmed">
+            <input id="deletionConfirmed" type="checkbox" required>
+            <span>Hesabımın ve ilişkili sunucu verilerinin kalıcı olarak silinmesini anlıyor ve istiyorum.</span>
+          </label>
+          <label for="deletionPhrase">Onay için <strong>HESABIMI SİL</strong> yaz</label>
+          <input id="deletionPhrase" type="text" autocomplete="off" spellcheck="false" required>
+          <div class="actions">
+            <button id="deletionFinalButton" type="button" disabled>Hesabımı kalıcı olarak sil</button>
+            <button id="deletionCancelButton" class="soft-button" type="button">Vazgeç</button>
+          </div>
+        </div>
+        <p id="deletionFinalStatus" class="notice" role="status" aria-live="polite" hidden></p>
+      </section>
 
-      <h2>Silinmeyen dosyalar</h2>
-      <p>Daha önce cihazına indirdiğin yedek dosyaları bu işlem silmez. Onları kendin kaldırman gerekir.</p>
-      <p>Eski oturumun yeni kayıt açamaması için hesap kimliği ve silme durumunu tutan sınırlı bir teknik kayıt kalabilir. Arşivinin içeriği bu kayıtta yoktur.</p>
+      <section id="deletionCompletePanel" class="notice" role="status" aria-live="polite" hidden>
+        <h2>Silme tamamlandı</h2>
+        <p id="deletionCompleteStatus"></p>
+      </section>
+
+      <h2>Hesabına erişemiyorsan</h2>
+      <p>E-posta adresine erişemiyorsan <a href="mailto:stilkit.app@gmail.com?subject=My%20Chapters%20hesap%20silme%20yardimi">stilkit.app@gmail.com</a> adresinden yardım iste. E-postaya parola veya kişisel kayıt içeriği ekleme. Destek başvurusu tek başına hesabı silmez; sahiplik doğrulaması ve açık son onay gerekir.</p>
       <div class="actions">
         <a class="soft" href="../gizlilik/">Gizlilik politikası</a>
         <a class="soft" href="../account-deletion/">English</a>
       </div>
     </article>
   </main>
-  <footer class="site"><div class="wrap">My Chapters · com.mychapters.app · Bu sayfa çerez veya analitik kullanmaz.</div></footer>
+  <footer class="site"><div class="wrap">My Chapters · com.mychapters.app · Silme doğrulaması Supabase Auth üzerinden yapılır; bu sayfada analitik kullanılmaz.</div></footer>
+  <script type="module" src="../assets/account-deletion-page.mjs"></script>
 </body>
 </html>

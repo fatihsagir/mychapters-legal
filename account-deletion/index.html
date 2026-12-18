@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Delete account — My Chapters</title>
+  <meta name="referrer" content="no-referrer">
+  <title>Delete your account — My Chapters</title>
   <link rel="icon" href="../assets/logo_master.png">
   <link rel="stylesheet" href="../assets/site.css">
 </head>
@@ -25,28 +26,60 @@
   <main class="wrap">
     <article>
       <h1>Delete your account</h1>
-      <p>The account and its archive can be deleted in two ways. Deletion cannot be undone. After the account is confirmed to be yours, the account, books and films, memories and photos, planner and tasks, health diary, habits, stickers and personalization, and the cloud backup are deleted.</p>
+      <p>Request a secure link to access your account. Opening the link does not start deletion. You must give a separate final confirmation on this page.</p>
 
-      <h2>A. Inside the app</h2>
-      <p>After you sign in, open the Hesabım section at the top of the screen. Choose Hesabımı sil. Tick the confirmation, type the requested sentence, and enter your password again. The password is not sent to the deletion service. It only signs you in again.</p>
-      <p>Those labels are Turkish because that is how they appear in the app.</p>
+      <section aria-labelledby="deletion-request-heading">
+        <h2 id="deletion-request-heading">1. Verify your account by email</h2>
+        <p>Enter the email address you believe is registered to the account. A secure link is sent only for existing accounts. This page does not reveal whether an address is registered and does not create an account.</p>
+        <p id="deletionUnavailable" class="notice" role="status">JavaScript and a Supabase connection are required for secure verification. If it is unavailable, contact <a href="mailto:stilkit.app@gmail.com">stilkit.app@gmail.com</a>.</p>
+        <div id="deletionRequestForm" role="group" aria-labelledby="deletion-request-heading">
+          <label for="deletionEmail">Email address</label>
+          <input id="deletionEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
+          <div class="actions">
+            <button id="deletionRequestButton" type="button" disabled>Request verification link</button>
+          </div>
+        </div>
+        <p id="deletionRequestStatus" class="notice" role="status" aria-live="polite" hidden></p>
+        <p class="muted">Check your inbox and spam folder. If the link expires, you can request another one.</p>
+      </section>
 
-      <h2>B. By email, outside the app</h2>
-      <p>If you cannot open the app, email <a href="mailto:stilkit.app@gmail.com">stilkit.app@gmail.com</a>. The message only needs the email address registered on the account. Do not include the password, health information, or other sensitive details.</p>
-      <p>The request is carried out after the account is confirmed to be yours. Data is not treated as deleted before that check.</p>
-      <div class="actions">
-        <a href="mailto:stilkit.app@gmail.com?subject=My%20Chapters%20account%20deletion%20request&amp;body=Email%20address%20on%20the%20account%3A%0A%0AI%20ask%20for%20my%20account%20and%20its%20related%20data%20to%20be%20deleted.%0A%0ADo%20not%20include%20a%20password%20or%20health%20information.">Prepare deletion email</a>
-      </div>
+      <section id="deletionVerifiedPanel" aria-labelledby="deletion-confirm-heading" hidden>
+        <h2 id="deletion-confirm-heading">2. Confirm permanent deletion</h2>
+        <p>Verified account: <strong id="deletionVerifiedEmail"></strong></p>
+        <div class="notice deletion-warning">
+          <strong>This action cannot be undone.</strong>
+          <p>After you confirm, the Supabase Auth account and linked app records, photos and Storage files, books/films, memories, planner, habits, stickers, and other archive data will be submitted to the existing deletion flow. Account-linked health records left by earlier app versions are also within the current server-side deletion scope. A success message appears only after the operation completes.</p>
+          <p>Files you previously exported and local or offline copies on phones and tablets cannot be removed remotely from this website. Deletion started inside the app clears app stores only on the device that started it; this website flow clears only this site's browser session. A deletion security record may remain to prevent old sessions from writing new data.</p>
+        </div>
+        <div id="deletionConfirmForm" role="group" aria-labelledby="deletion-confirm-heading">
+          <label class="check-row" for="deletionConfirmed">
+            <input id="deletionConfirmed" type="checkbox" required>
+            <span>I understand and request permanent deletion of my account and associated server data.</span>
+          </label>
+          <label for="deletionPhrase">Type <strong>HESABIMI SİL</strong> to confirm</label>
+          <input id="deletionPhrase" type="text" autocomplete="off" spellcheck="false" required>
+          <div class="actions">
+            <button id="deletionFinalButton" type="button" disabled>Permanently delete my account</button>
+            <button id="deletionCancelButton" class="soft-button" type="button">Cancel</button>
+          </div>
+        </div>
+        <p id="deletionFinalStatus" class="notice" role="status" aria-live="polite" hidden></p>
+      </section>
 
-      <h2>Files that remain</h2>
-      <p>Backup files you already exported to a device are not deleted. You remove those yourself.</p>
-      <p>A limited technical record of the account identifier and deletion status may remain so an old session cannot create new data. The contents of the archive are not in that record.</p>
+      <section id="deletionCompletePanel" class="notice" role="status" aria-live="polite" hidden>
+        <h2>Deletion complete</h2>
+        <p id="deletionCompleteStatus"></p>
+      </section>
+
+      <h2>If you cannot access your account</h2>
+      <p>For help accessing the email address, contact <a href="mailto:stilkit.app@gmail.com?subject=My%20Chapters%20account%20deletion%20help">stilkit.app@gmail.com</a>. Do not include a password or personal record contents. A support message alone does not delete an account; ownership verification and explicit final confirmation are required.</p>
       <div class="actions">
         <a class="soft" href="../privacy/">Privacy policy</a>
         <a class="soft" href="../hesap-silme/">Türkçe</a>
       </div>
     </article>
   </main>
-  <footer class="site"><div class="wrap">My Chapters · com.mychapters.app · This page does not use cookies or analytics.</div></footer>
+  <footer class="site"><div class="wrap">My Chapters · com.mychapters.app · Account verification uses Supabase Auth; this page does not use analytics.</div></footer>
+  <script type="module" src="../assets/account-deletion-page.mjs"></script>
 </body>
 </html>
